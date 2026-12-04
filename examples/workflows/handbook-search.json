@@ -1,0 +1,211 @@
+{
+  "id": "studioDemoSearch",
+  "name": "Demo · Search the studio handbook",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3fdf3c2a-0f73-5e45-bb27-b5239b656725",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://qdrant:6333/collections/studio_handbook/exists",
+        "options": {}
+      },
+      "id": "14997437-4712-5993-8374-3b9d16ed9d1f",
+      "name": "Check collection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        225,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.result.exists }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3959cbc3-9a3a-53d9-967a-f1b80b59abbb",
+      "name": "Collection exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        450,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/studio_handbook",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"vectors\": {\"size\": 3, \"distance\": \"Cosine\"}}"
+      },
+      "id": "1b26a470-b8e1-51bc-a073-262fe64a7506",
+      "name": "Create collection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        675,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/studio_handbook/points?wait=true",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"points\": [{\"id\": 1, \"vector\": [1, 0, 0], \"payload\": {\"source\": \"release-checklist.md\", \"text\": \"Check first launch and saves before publishing.\"}}, {\"id\": 2, \"vector\": [0, 1, 0], \"payload\": {\"source\": \"metrics.md\", \"text\": \"Review game starts and completed sessions after an update.\"}}, {\"id\": 3, \"vector\": [0, 0, 1], \"payload\": {\"source\": \"promo.md\", \"text\": \"Capture gameplay in portrait and landscape.\"}}]}"
+      },
+      "id": "932d3bc0-232c-5fd7-a50c-81a38a05fb21",
+      "name": "Index handbook excerpts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/studio_handbook/points/query",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\": [0.9, 0.1, 0], \"limit\": 1, \"with_payload\": true}"
+      },
+      "id": "bb348912-0b7d-56e4-9bc5-e7b3adb42823",
+      "name": "Find the release checklist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1125,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const point = $input.first().json.result.points[0];\nif (point?.payload?.source !== \"release-checklist.md\") throw new Error(\"Unexpected source\");\nreturn [{ json: { question: \"What do I check before publishing?\", answer: point.payload.text, source: point.payload.source } }];"
+      },
+      "id": "7c8efcc3-c10a-5718-8b4b-88d4590b9839",
+      "name": "Verify answer and source",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1350,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check collection": {
+      "main": [
+        [
+          {
+            "node": "Collection exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collection exists?": {
+      "main": [
+        [
+          {
+            "node": "Index handbook excerpts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create collection": {
+      "main": [
+        [
+          {
+            "node": "Index handbook excerpts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index handbook excerpts": {
+      "main": [
+        [
+          {
+            "node": "Find the release checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find the release checklist": {
+      "main": [
+        [
+          {
+            "node": "Verify answer and source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

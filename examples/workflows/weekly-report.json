@@ -1,0 +1,71 @@
+{
+  "id": "studioDemoReport",
+  "name": "Demo · Weekly game report",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3fdf3c2a-0f73-5e45-bb27-b5239b656725",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const games = [\n  { title: \"Demo puzzle\", starts: 125, completed: 78 },\n  { title: \"Demo tactics\", starts: 80, completed: 36 },\n];\nconst totals = games.reduce((sum, game) => ({\n  starts: sum.starts + game.starts,\n  completed: sum.completed + game.completed,\n}), { starts: 0, completed: 0 });\nconst completionRate = Math.round(totals.completed / totals.starts * 100);\nif (totals.starts !== 205 || totals.completed !== 114 || completionRate !== 56) {\n  throw new Error(\"Unexpected report totals for the sample period\");\n}\nreturn [{ json: { period: \"sample week\", totals, completionRate, games } }];"
+      },
+      "id": "d1ee5ec4-51cf-57b4-a342-95c7953fe4a5",
+      "name": "Sum game metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        225,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const metrics = $input.first().json;\nconst summary = `${metrics.period}: ${metrics.totals.completed} of ${metrics.totals.starts} sessions completed (${metrics.completionRate}%).`;\nreturn [{ json: { summary, metrics } }];"
+      },
+      "id": "b0887e58-700d-5368-90c8-15d3013c83e1",
+      "name": "Format summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sum game metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sum game metrics": {
+      "main": [
+        [
+          {
+            "node": "Format summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
