@@ -1,0 +1,47 @@
+{
+  "id": "studioDemoErrors",
+  "name": "Demo · Service error triage",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3fdf3c2a-0f73-5e45-bb27-b5239b656725",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const events = [\n  { level: \"info\", job: \"weekly-summary\", code: \"DONE\" },\n  { level: \"error\", job: \"save-check\", code: \"TIMEOUT\" },\n  { level: \"error\", job: \"save-check\", code: \"TIMEOUT\" },\n  { level: \"error\", job: \"release-audit\", code: \"BUILD_MISSING\" },\n];\nconst grouped = new Map();\nfor (const { level, job, code } of events) {\n  if (level !== \"error\") continue;\n  const key = `${job}:${code}`;\n  if (!grouped.has(key)) grouped.set(key, { job, code, count: 0 });\n  grouped.get(key).count += 1;\n}\nconst alerts = [...grouped.values()];\nif (alerts.length !== 2 || alerts[0].count !== 2) throw new Error(\"Unexpected alert groups\");\nreturn [{ json: { events: events.length, alerts } }];"
+      },
+      "id": "70c26665-5531-50f2-9304-b1b3652dc4c8",
+      "name": "Select and group errors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        225,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Select and group errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
