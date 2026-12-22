@@ -106,7 +106,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 <header>
   <div class="eyebrow">Бот «Директор» · n8n · октябрь 2026</div>
   <h1>Система управления студией: сценарии n8n</h1>
-  <p class="lead">Как устроена система, через которую я слежу за студией: отчёты по играм, здоровье сервера, приём выгрузок, заявки с сайта и база знаний. Вход один — Telegram-бот «Директор». Код и данные не публикуются; ключей и параметров узлов на странице нет. Десять сценариев, девять из них включены и работают по расписанию или по событию. Десятый, самопроверку базы знаний, запускают вручную. Ниже общая карта и схема каждого сценария. Схемы построены прямо из файлов сценариев, поэтому узлы и связи те же, что в редакторе n8n.</p>
+  <p class="lead">Как устроена система, через которую я слежу за студией: отчёты по играм, здоровье сервера, приём выгрузок, заявки с сайта и база знаний. Вход один — Telegram-бот «Директор». Код и данные не публикуются; ключей и параметров узлов на странице нет. Здесь примеры сценариев n8n: общая карта и схема каждого. Самопроверку базы знаний запускают вручную. Схемы построены прямо из файлов сценариев, поэтому узлы и связи те же, что в редакторе n8n.</p>
 </header>
 
 <section class="block">
@@ -125,14 +125,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
       <g><rect class="bx" x="16" y="50" width="200" height="44" rx="8"/><text class="t1" x="28" y="68">studio_stats.csv</text><text class="t2" x="28" y="85">ночной сбор из кабинета ВК</text></g>
       <g><rect class="bx" x="16" y="170" width="200" height="44" rx="8"/><text class="t1" x="28" y="188">latest.json</text><text class="t2" x="28" y="205">health/collect.py в 07:55</text></g>
       <g><rect class="bx" x="16" y="230" width="200" height="44" rx="8"/><text class="t1" x="28" y="248">Папка выгрузок</text><text class="t2" x="28" y="265">Яндекс Игры и Дзен</text></g>
-      <g><rect class="bx" x="16" y="290" width="200" height="44" rx="8"/><text class="t1" x="28" y="308">Форма на vanatat.ru</text><text class="t2" x="28" y="325">через мост site_bridge</text></g>
+      <g><rect class="bx" x="16" y="290" width="200" height="44" rx="8"/><text class="t1" x="28" y="308">Форма сайта</text><text class="t2" x="28" y="325">через мост site_bridge</text></g>
       <g><rect class="bx" x="16" y="350" width="200" height="44" rx="8"/><text class="t1" x="28" y="368">Бот «Директор»</text><text class="t2" x="28" y="385">/база, /kb, текст с «?»</text></g>
       <g><rect class="bx" x="16" y="410" width="200" height="44" rx="8"/><text class="t1" x="28" y="428">Чат в окне n8n</text><text class="t2" x="28" y="445">в браузере</text></g>
       <g><rect class="bx" x="16" y="470" width="200" height="44" rx="8"/><text class="t1" x="28" y="488">Вручную</text><text class="t2" x="28" y="505">кнопка в n8n</text></g>
       <g><rect class="bx" x="16" y="550" width="200" height="44" rx="8"/><text class="t1" x="28" y="568">Заметки проектов</text><text class="t2" x="28" y="585">corpus.jsonl</text></g>
 
       <!-- сценарии -->
-      <g><rect class="bx mid" x="270" y="50" width="220" height="44" rx="8"/><text class="t1" x="282" y="68">Недельный отчёт</text><text class="t2" x="282" y="85">понедельник 09:00</text><g class="ai"><rect x="452" y="57" width="28" height="16" rx="4"/><text x="466" y="69" text-anchor="middle">ИИ</text></g></g>
+      <g><rect class="bx mid" x="270" y="50" width="220" height="44" rx="8"/><text class="t1" x="282" y="68">Недельный отчёт</text><text class="t2" x="282" y="85">пример устройства</text><g class="ai"><rect x="452" y="57" width="28" height="16" rx="4"/><text x="466" y="69" text-anchor="middle">ИИ</text></g></g>
       <g><rect class="bx mid" x="270" y="110" width="220" height="44" rx="8"/><text class="t1" x="282" y="128">Сторож</text><text class="t2" x="282" y="145">если отчёт упал</text></g>
       <g><rect class="bx mid" x="270" y="170" width="220" height="44" rx="8"/><text class="t1" x="282" y="188">Панель сервера</text><text class="t2" x="282" y="205">каждый день 08:00</text></g>
       <g><rect class="bx mid" x="270" y="230" width="220" height="44" rx="8"/><text class="t1" x="282" y="248">Выгрузки → таблица</text><text class="t2" x="282" y="265">каждые 10 минут</text></g>
@@ -140,7 +140,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
       <g><rect class="bx mid" x="270" y="350" width="200" height="44" rx="8"/><text class="t1" x="282" y="368">Вопросы из «Директора»</text><text class="t2" x="282" y="385">вебхук с ключом</text></g>
       <g><rect class="bx mid" x="270" y="410" width="200" height="44" rx="8"/><text class="t1" x="282" y="428">Чат «Спроси мою базу»</text><text class="t2" x="282" y="445">вход для чата</text></g>
       <g><rect class="bx mid off" x="270" y="470" width="200" height="44" rx="8"/><text class="t1" x="282" y="488">Самопроверка</text><text class="t2" x="282" y="505">3 вопроса, не по расписанию</text></g>
-      <g><rect class="bx mid" x="270" y="550" width="200" height="44" rx="8"/><text class="t1" x="282" y="568">Индексация</text><text class="t2" x="282" y="585">каждую ночь 04:30</text></g>
+      <g><rect class="bx mid" x="270" y="550" width="200" height="44" rx="8"/><text class="t1" x="282" y="568">Индексация</text><text class="t2" x="282" y="585">по расписанию</text></g>
       <g><rect class="bx mid" x="530" y="350" width="180" height="164" rx="8"/><text class="t1" x="542" y="372">Ответ по базе</text><text class="t2" x="542" y="390">общий подсценарий</text><text class="t2" x="542" y="420">1. вектор вопроса</text><text class="t2" x="542" y="437">2. 6 похожих фрагментов</text><text class="t2" x="542" y="454">3. Gemini пишет ответ</text><text class="t2" x="542" y="471">4. ссылки на файлы</text><g class="ai"><rect x="672" y="358" width="28" height="16" rx="4"/><text x="686" y="370" text-anchor="middle">ИИ</text></g></g>
       <g><rect class="bx" x="530" y="550" width="180" height="44" rx="8"/><text class="t1" x="542" y="568">Qdrant + bge-m3</text><text class="t2" x="542" y="585">векторы на своей GPU</text></g>
 
@@ -184,22 +184,22 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
       <text class="lab" x="628" y="535">ищет</text>
     </svg>
     </div>
-    <figcaption>Слева то, что запускает сценарий, посередине сам сценарий, справа куда уходит результат. Метка «ИИ» стоит там, где подключён Gemini (с запасной моделью flash-lite на случай отказа). Три входа базы знаний не дублируют логику: все они зовут один подсценарий «Ответ по базе», а он ищет по векторам, которые ночью обновляет индексация.</figcaption>
+    <figcaption>Слева то, что запускает сценарий, посередине сам сценарий, справа куда уходит результат. Метка «ИИ» стоит там, где подключён Gemini (с запасной моделью flash-lite на случай отказа). Три входа базы знаний не дублируют логику: все они зовут один подсценарий «Ответ по базе», а он ищет по векторам, которые обновляет индексация.</figcaption>
   </figure>
 </section>
 
 <section class="block">
-  <h2>Все сценарии</h2>
+  <h2>Примеры сценариев</h2>
   <ul class="toc">
-<li><a href="#weekly-games-report">Еженедельный отчёт по играм студии (ВК)</a><span class="pill on">включён</span></li>
-<li><a href="#error-alert">Сторож: тревога, если отчёт упал</a><span class="pill on">включён</span></li>
+<li><a href="#weekly-games-report">Пример недельного отчёта по играм студии (ВК)</a><span class="pill off">пример</span></li>
+<li><a href="#error-alert">Сторож: тревога, если отчёт упал</a><span class="pill off">пример</span></li>
 <li><a href="#server-health">Утренняя панель сервера</a><span class="pill on">включён</span></li>
 <li><a href="#exports-import">Выгрузки Яндекса и Дзена → таблица</a><span class="pill on">включён</span></li>
-<li><a href="#lending2-leads">Заявки с сайта lending2 → ИИ → Telegram и таблица</a><span class="pill on">включён</span></li>
+<li><a href="#lending2-leads">Приём заявок с формы сайта → ИИ → Telegram и таблица</a><span class="pill off">пример</span></li>
 <li><a href="#kb-answer">База знаний: ответ на вопрос (подсценарий)</a><span class="pill on">включён</span></li>
 <li><a href="#kb-ask-director">База знаний: вопросы из бота «Директор»</a><span class="pill on">включён</span></li>
 <li><a href="#kb-chat">База знаний: чат «Спроси мою базу»</a><span class="pill on">включён</span></li>
-<li><a href="#kb-index">База знаний: индексация заметок (ночью)</a><span class="pill on">включён</span></li>
+<li><a href="#kb-index">База знаний: индексация заметок</a><span class="pill off">пример</span></li>
 <li><a href="#kb-selftest">База знаний: самопроверка (3 вопроса)</a><span class="pill off">вручную</span></li>
   </ul>
   <div class="legend" aria-label="Цвета узлов на схемах">
@@ -216,11 +216,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 
 <div class="list">
 <section class="wf" id="weekly-games-report">
-<div class="wfh"><span class="grp">Отчёты по играм</span><span class="pill on">включён</span></div>
-<h3>Еженедельный отчёт по играм студии (ВК)</h3>
-<p class="when">Запуск: каждый понедельник в 09:00 МСК · <span class="mono">GamesWeeklyRpt01</span> · узлов: 11</p>
-<p class="desc">Берёт таблицу статистики игр ВК, которую ночью собирает сборщик из кабинета ВК, и считает итоги недели кодом. Gemini только пишет вывод словами, а узел проверки выбрасывает любой его текст с числом, которого нет в данных. Отчёт уходит в Telegram и сохраняется файлом в reports/.</p>
-<figure><div class="scroll"><svg viewBox="0 0 1224 260" width="1224" role="img" aria-label="Схема сценария Еженедельный отчёт по играм студии (ВК)">
+<div class="wfh"><span class="grp">Отчёты по играм</span><span class="pill off">пример</span></div>
+<h3>Пример недельного отчёта по играм студии (ВК)</h3>
+<p class="when">Запуск: по расписанию или вручную · <span class="mono">GamesWeeklyRpt01</span> · узлов: 11</p>
+<p class="desc">Пример недельного отчёта: числа считает код, каждое число из вывода ИИ сверяется с посчитанным. Сценарий брал таблицу статистики игр ВК, которую собирал сборщик из кабинета ВК, и считал итоги недели кодом. Gemini только писал вывод словами, а узел проверки выбрасывал любой его текст с числом, которого не было в данных. Отчёт уходил в Telegram и сохранялся файлом в reports/.</p>
+<figure><div class="scroll"><svg viewBox="0 0 1224 260" width="1224" role="img" aria-label="Схема сценария Пример недельного отчёта по играм студии (ВК)">
 <defs><marker id="ar0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <path class="e" d="M110,66 C150,66 150,121 188,121" marker-end="url(#ar0)"/>
 <path class="e" d="M110,176 C150,176 150,121 188,121" marker-end="url(#ar0)"/>
@@ -234,7 +234,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 <path class="e" d="M902,121 C942,121 942,176 980,176" marker-end="url(#ar0)"/>
 <path class="e" d="M1034,66 C1074,66 1074,66 1112,66" marker-end="url(#ar0)"/>
 <g class="n trig"><rect x="58" y="40" width="52" height="52" rx="26"/><text class="g" x="84" y="72" text-anchor="middle">⏲</text></g>
-<text class="nl" x="84" y="108" text-anchor="middle">Понедельник 09:00</text>
+<text class="nl" x="84" y="108" text-anchor="middle">По расписанию</text>
 <g class="n trig"><rect x="58" y="150" width="52" height="52" rx="26"/><text class="g" x="84" y="182" text-anchor="middle">▶</text></g>
 <text class="nl" x="84" y="218" text-anchor="middle">Запуск вручную</text>
 <g class="n file"><rect x="190" y="95" width="52" height="52" rx="10"/><text class="g" x="216" y="127" text-anchor="middle">▤</text></g>
@@ -267,10 +267,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 </svg></div></figure>
 </section>
 <section class="wf" id="error-alert">
-<div class="wfh"><span class="grp">Отчёты по играм</span><span class="pill on">включён</span></div>
+<div class="wfh"><span class="grp">Отчёты по играм</span><span class="pill off">пример</span></div>
 <h3>Сторож: тревога, если отчёт упал</h3>
-<p class="when">Запуск: когда падает недельный отчёт · <span class="mono">GamesWeeklyErr01</span> · узлов: 3</p>
-<p class="desc">Сторож. Если отчёт сломался, присылает в Telegram, какой узел упал и с какой ошибкой.</p>
+<p class="when">Запуск: при ошибке недельного отчёта · <span class="mono">GamesWeeklyErr01</span> · узлов: 3</p>
+<p class="desc">Часть того же примера: если отчёт падал, сторож присылал в Telegram, какой узел упал и с какой ошибкой.</p>
 <figure><div class="scroll"><svg viewBox="0 0 432 150" width="432" role="img" aria-label="Схема сценария Сторож: тревога, если отчёт упал">
 <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <path class="e" d="M110,66 C150,66 150,66 188,66" marker-end="url(#ar1)"/>
@@ -340,11 +340,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 </svg></div></figure>
 </section>
 <section class="wf" id="lending2-leads">
-<div class="wfh"><span class="grp">Сайт</span><span class="pill on">включён</span></div>
-<h3>Заявки с сайта lending2 → ИИ → Telegram и таблица</h3>
-<p class="when">Запуск: когда на vanatat.ru отправляют форму · <span class="mono">LeadsLending2001</span> · узлов: 9</p>
+<div class="wfh"><span class="grp">Сайт</span><span class="pill off">пример</span></div>
+<h3>Приём заявок с формы сайта → ИИ → Telegram и таблица</h3>
+<p class="when">Приём заявок с формы сайта · <span class="mono">LeadsLending2001</span> · узлов: 9</p>
 <p class="desc">Заявка идёт через api.vanatat.ru и мост site_bridge в n8n. Код проверяет поля, отсекает ботов (скрытое поле, не больше 20 заявок в час) и сразу отвечает сайту. Потом Gemini разбирает заявку: что нужно, насколько срочно, какой бюджет. Бюджет остаётся, только если его цифры есть в самой заявке. Итог дописывается в leads.csv и приходит в Telegram.</p>
-<figure><div class="scroll"><svg viewBox="0 0 1092 260" width="1092" role="img" aria-label="Схема сценария Заявки с сайта lending2 → ИИ → Telegram и таблица">
+<figure><div class="scroll"><svg viewBox="0 0 1092 260" width="1092" role="img" aria-label="Схема сценария Приём заявок с формы сайта → ИИ → Telegram и таблица">
 <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <path class="e" d="M110,121 C150,121 150,121 188,121" marker-end="url(#ar4)"/>
 <path class="e" d="M242,121 C282,121 282,121 320,121" marker-end="url(#ar4)"/>
@@ -464,11 +464,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 </svg></div></figure>
 </section>
 <section class="wf" id="kb-index">
-<div class="wfh"><span class="grp">База знаний</span><span class="pill on">включён</span></div>
-<h3>База знаний: индексация заметок (ночью)</h3>
-<p class="when">Запуск: каждую ночь в 04:30 · <span class="mono">KbIndexBuild0001</span> · узлов: 14</p>
+<div class="wfh"><span class="grp">База знаний</span><span class="pill off">пример</span></div>
+<h3>База знаний: индексация заметок</h3>
+<p class="when">Запуск: по расписанию · <span class="mono">KbIndexBuild0001</span> · узлов: 14</p>
 <p class="desc">Обновляет базу знаний. Режет заметки на фрагменты, сверяется с тем, что уже лежит в Qdrant, и пересчитывает векторы только для новых и изменённых кусков, пачка за пачкой. Фрагменты удалённых заметок стирает.</p>
-<figure><div class="scroll"><svg viewBox="0 0 1488 337" width="1488" role="img" aria-label="Схема сценария База знаний: индексация заметок (ночью)">
+<figure><div class="scroll"><svg viewBox="0 0 1488 337" width="1488" role="img" aria-label="Схема сценария База знаний: индексация заметок">
 <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <path class="e" d="M110,132 C150,132 150,187 188,187" marker-end="url(#ar8)"/>
 <path class="e" d="M110,242 C150,242 150,187 188,187" marker-end="url(#ar8)"/>
@@ -485,7 +485,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 <path class="e" d="M1430,66 C1466,66 1466,16 1420,16 L1044,16 C952,16 952,132 980,132" marker-end="url(#ar8)"/>
 <path class="e" d="M902,253 C942,253 942,253 980,253" marker-end="url(#ar8)"/>
 <g class="n trig"><rect x="58" y="106" width="52" height="52" rx="26"/><text class="g" x="84" y="138" text-anchor="middle">⏲</text></g>
-<text class="nl" x="84" y="174" text-anchor="middle">Каждую ночь 04:30</text>
+<text class="nl" x="84" y="174" text-anchor="middle">По расписанию</text>
 <g class="n trig"><rect x="58" y="216" width="52" height="52" rx="26"/><text class="g" x="84" y="248" text-anchor="middle">▶</text></g>
 <text class="nl" x="84" y="284" text-anchor="middle">Запуск вручную</text>
 <g class="n svc"><rect x="190" y="161" width="52" height="52" rx="10"/><text class="g" x="216" y="193" text-anchor="middle">⇄</text></g>
